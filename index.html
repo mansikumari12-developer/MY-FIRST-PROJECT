@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EtherBloom Token Portal - Web3 Dashboard</title>
+    <meta name="description" content="EtherBloom (ETB) token dashboard with wallet connection, balance viewing, transfers, and approvals. Secure Web3 DeFi portal.">
+    <meta name="author" content="EtherBloom">
+    <meta name="keywords" content="EtherBloom, ETB, token, Web3, DeFi, MetaMask, Ethereum, cryptocurrency, blockchain">
+    
+    <meta property="og:title" content="EtherBloom Token Portal - Web3 Dashboard">
+    <meta property="og:description" content="EtherBloom (ETB) token dashboard with wallet connection, balance viewing, transfers, and approvals. Secure Web3 DeFi portal.">
+    <meta property="og:type" content="website">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <h1>EtherBloom</h1>
+                </div>
+                <div class="header-info">
+                    <span class="version">v1.0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Web3 Token Dashboard</h2>
+                    <p>Manage your EtherBloom (ETB) tokens with ease. Connect your wallet to get started.</p>
+                </div>
+            </section>
+
+            <!-- Wallet Connection -->
+            <section class="section">
+                <div class="card" id="walletCard">
+                    <div class="card-content">
+                        <div class="wallet-connect" id="walletConnect">
+                            <div class="wallet-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <h3>Connect Your Wallet</h3>
+                            <p>Connect your MetaMask wallet to access EtherBloom token features</p>
+                            <button class="btn btn-primary" id="connectBtn">
+                                <i class="fas fa-wallet"></i>
+                                Connect MetaMask
+                            </button>
+                        </div>
+                        
+                        <div class="wallet-connected hidden" id="walletConnected">
+                            <div class="connected-info">
+                                <div class="connected-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="connected-details">
+                                    <p class="connected-title">Wallet Connected</p>
+                                    <p class="connected-address" id="connectedAddress"></p>
+                                </div>
+                            </div>
+                            <div class="connected-actions">
+                                <span class="badge badge-success">Connected</span>
+                                <button class="btn btn-outline btn-sm" id="disconnectBtn">
+                                    <i class="fas fa-power-off"></i>
+                                    Disconnect
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Token Contract Address -->
+            <section class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-code"></i> Token Contract</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="input-group">
+                            <label for="tokenAddress">Contract Address</label>
+                            <input type="text" id="tokenAddress" placeholder="Enter EtherBloom token contract address" class="input">
+                            <button class="btn btn-secondary" id="loadTokenBtn">Load Token</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Token Info -->
+            <section class="section">
+                <div class="card" id="tokenInfoCard">
+                    <div class="card-header">
+                        <h3><i class="fas fa-info-circle"></i> Token Information</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="token-info-grid" id="tokenInfoGrid">
+                            <div class="info-item">
+                                <label>Token Name</label>
+                                <span id="tokenName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Symbol</label>
+                                <span id="tokenSymbol">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Total Supply</label>
+                                <span id="totalSupply">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Your Balance</label>
+                                <span id="userBalance">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Token Operations -->
+            <section class="section">
+                <div class="operations-grid">
+                    <!-- Transfer Tokens -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-paper-plane"></i> Transfer Tokens</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="form-group">
+                                <label for="transferTo">Recipient Address</label>
+                                <input type="text" id="transferTo" placeholder="0x..." class="input">
+                            </div>
+                            <div class="form-group">
+                                <label for="transferAmount">Amount</label>
+                                <input type="number" id="transferAmount" placeholder="0.0" class="input" step="0.000001">
+                            </div>
+                            <div class="transfer-preview hidden" id="transferPreview">
+                                <div class="preview-item">
+                                    <span>To:</span>
+                                    <span id="previewTo"></span>
+                                </div>
+                                <div class="preview-item">
+                                    <span>Amount:</span>
+                                    <span id="previewAmount"></span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary w-full" id="transferBtn">
+                                <i class="fas fa-paper-plane"></i>
+                                Transfer Tokens
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Approve Spender -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-shield-alt"></i> Token Approval</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="tabs">
+                                <button class="tab-btn active" data-tab="approve">Approve Spender</button>
+                                <button class="tab-btn" data-tab="transferFrom">Transfer From</button>
+                            </div>
+                            
+                            <div class="tab-content active" id="approveTab">
+                                <div class="form-group">
+                                    <label for="approveSpender">Spender Address</label>
+                                    <input type="text" id="approveSpender" placeholder="0x..." class="input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="approveAmount">Amount</label>
+                                    <input type="number" id="approveAmount" placeholder="0.0" class="input" step="0.000001">
+                                </div>
+                                <button class="btn btn-secondary w-full" id="approveBtn">
+                                    <i class="fas fa-shield-alt"></i>
+                                    Approve Spender
+                                </button>
+                            </div>
+                            
+                            <div class="tab-content" id="transferFromTab">
+                                <div class="form-group">
+                                    <label for="transferFromOwner">From Address</label>
+                                    <input type="text" id="transferFromOwner" placeholder="0x..." class="input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="transferFromTo">To Address</label>
+                                    <input type="text" id="transferFromTo" placeholder="0x..." class="input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="transferFromAmount">Amount</label>
+                                    <input type="number" id="transferFromAmount" placeholder="0.0" class="input" step="0.000001">
+                                </div>
+                                <button class="btn btn-secondary w-full" id="transferFromBtn">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    Transfer From
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 EtherBloom. Web3 Dashboard.</p>
+        </footer>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p>Processing transaction...</p>
+    </div>
+
+    <script src="js/ui.js"></script>
+    <script src="js/wallet.js"></script>
+    <script src="js/token.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
